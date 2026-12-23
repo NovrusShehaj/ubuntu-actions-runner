@@ -1,0 +1,26 @@
+# Machine-specific notes and values. This repository is public: keep them local.
+local/
+.env
+.env.*
+*.token
+
+# A runner unpacked inside this repository by mistake (install it under
+# ~/actions-runner/ instead). These hold the runner's credentials.
+actions-runner/
+_work/
+_diag/
+.runner
+.credentials
+.credentials_rsaparams
+.service
+actions-runner-*.tar.gz
+
+# Claude Code's per-user local settings
+.claude/settings.local.json
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
