@@ -19,8 +19,12 @@ the next guide) and the runner service (installed in guide 4). Fix anything else
 ```bash
 sudo apt-get update
 sudo apt-get upgrade -y
-sudo apt-get install -y curl git jq tar ca-certificates
+sudo apt-get install -y curl git jq tar ca-certificates gh
 ```
+
+The GitHub CLI is required to verify repository privacy before registration. If `gh` is
+unavailable in your package sources, use the
+[official installation instructions](https://cli.github.com/).
 
 ## Keep security updates on
 

@@ -43,7 +43,7 @@ fi
 disk_gb=$(df -BG --output=avail "${HOME}" | tail -1 | tr -dc '0-9')
 if ((disk_gb >= 30)); then pass "Free disk under ${HOME}: ${disk_gb} GB"; else warn "Free disk under ${HOME}: ${disk_gb} GB (30 GB or more recommended)"; fi
 
-for tool in curl tar git jq sha256sum; do
+for tool in curl tar git jq sha256sum gh; do
   if command -v "$tool" >/dev/null 2>&1; then pass "${tool} installed"; else fail "${tool} missing (sudo apt-get install -y ${tool})"; fi
 done
 

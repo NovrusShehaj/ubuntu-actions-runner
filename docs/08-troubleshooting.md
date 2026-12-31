@@ -46,8 +46,15 @@ LTS release, or change the workflow to install Python another way (for example w
 
 - `NotFound` or `404`: the URL must be `https://github.com/owner/repo` for a repository the
   token was created for, and the token must be under an hour old. Get a new one.
-- "A runner exists with the same name": `register-runner.sh` passes `--replace`, so this
-  shouldn't happen. If it does, set a different `RUNNER_NAME`.
+- "Registration refused": verify that `gh` is installed and authenticated on
+  `github.com`, that it can read the exact repository, and that the repository's
+  visibility is private. Public, internal, unknown, or mismatched repositories are
+  intentionally rejected. Do not bypass this by supplying a manual token.
+- "A runner exists with the same name": replacement is disabled by default. Set a
+  different `RUNNER_NAME`. Use `--replace` only if you intentionally want to replace
+  the existing registration after checking which runner uses that name. A locally
+  configured directory is refused regardless of this flag; use a fresh directory or
+  follow the intentional removal procedure.
 - "Must not run with sudo": run the script as the normal user. It calls sudo itself where
   needed.
 

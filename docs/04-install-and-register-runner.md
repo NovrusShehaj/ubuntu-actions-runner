@@ -48,23 +48,42 @@ yourself** rather than through an assistant:
 scripts/register-runner.sh ~/actions-runner/repo owner/repo repo-ubuntu
 ```
 
-Where the token comes from:
+Before requesting or accepting any registration token, the script requires an authenticated
+GitHub CLI with read access to the target repository on `github.com`. Set it up first with
+`gh auth login --hostname github.com`. It refuses public or internal repositories, missing or
+ambiguous metadata, and API/authentication errors. A manually obtained registration token
+does not override that check.
 
-- **The GitHub CLI, if it's logged in** (`gh auth status`) with admin rights on the
-  repository. The script asks GitHub for a short-lived registration token directly, and
-  you never see it.
-- **Otherwise, a hidden prompt.** Copy the token from **Settings → Actions → Runners → New
-  self-hosted runner** (the `--token` value in the *Configure* section). It expires after
-  one hour.
+Where the token comes from, after the privacy check passes:
 
-Then the script:
+- **The GitHub CLI with admin rights.** The script requests a short-lived registration token
+  directly, so you never see it.
+- **Otherwise, a hidden prompt.** If the CLI can verify privacy but cannot obtain a token,
+  copy the token from **Settings → Actions → Runners → New self-hosted runner** (the
+  `--token` value in the *Configure* section). It expires after one hour.
+
+Then the script verifies privacy again before calling `config.sh` and:
 
 1. registers the runner with the name `<hostname>-repo` (override with `RUNNER_NAME`) and
-   your label, replacing any old runner with the same name;
+   your label, without replacing an existing runner;
 2. installs it as a systemd service running as you;
 3. starts the service.
 
-To see the exact commands first, add `--dry-run`. That doesn't need a token.
+Use a different `RUNNER_NAME` if that name is already registered. Only after checking that
+you intend to replace the existing runner, explicitly add `--replace`:
+
+```bash
+scripts/register-runner.sh --replace ~/actions-runner/repo owner/repo repo-ubuntu
+```
+
+`--replace` only authorizes replacement of a same-name registration on GitHub, not
+overwriting a local configuration. The script refuses a directory with existing runner
+credentials or service markers. Use a fresh directory or follow the intentional
+[removal procedure](06-operations.md#remove-a-runner).
+
+To see the exact commands first, add `--dry-run`. You can combine it with `--replace`.
+Dry-run still verifies privacy through GitHub but never requests a registration token,
+configures a runner or changes a service.
 
 ## Check
 
