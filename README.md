@@ -51,15 +51,28 @@ Then keep [Operations](docs/06-operations.md), [Security](docs/07-security.md) a
 | `docs/` | Step-by-step guides, operations, security, troubleshooting |
 | `scripts/check-host.sh` | Read-only health check: OS, resources, tools, Docker, runner services, network |
 | `scripts/install-runner.sh` | Downloads the runner, verifies its SHA-256 checksum, unpacks it. No sudo, no registration |
-| `scripts/register-runner.sh` | Registers the runner with a repository and installs its systemd service. Run it yourself; `--dry-run` shows the commands |
+| `scripts/register-runner.sh` | Registers a runner only after verifying a private repository. Run it yourself; `--dry-run` shows commands and `--replace` explicitly allows replacement |
+| `tests/test_register_runner.py` | Offline registration regressions: fake GitHub CLI, configuration and service commands |
 
 ## Requirements in short
 
 - Ubuntu **22.04 or 24.04 LTS**, x86_64 or arm64, with 2+ CPU cores, 8 GB of memory and
   30 GB or more of free disk recommended.
 - Outbound HTTPS to GitHub and package registries. No inbound ports.
-- A **private** repository you administer. Personal accounts register runners per
-  repository, so register one runner per repository; they can share the machine.
+- A **private** repository you administer and an authenticated GitHub CLI (`gh`) that
+  can read it. Personal accounts register runners per repository, so register one runner
+  per repository; they can share the machine.
+
+## Test the scripts
+
+Run the offline registration suite with Python 3 and jq installed:
+
+```bash
+python3 -B -m unittest discover -s tests -v
+```
+
+The suite uses synthetic tokens and mocked GitHub and runner/service commands. CI runs the
+same checks on GitHub-hosted Ubuntu runners; it does not register a runner or use credentials.
 
 ## Security in short
 

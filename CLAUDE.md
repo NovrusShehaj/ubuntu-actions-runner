@@ -25,8 +25,9 @@ runner up, check it, and keep it running, by following the guides in `docs/` in 
   owner asks.
 - **Registration and removal tokens never pass through you.** Don't ask the owner to
   paste a token into the chat, don't echo one, and don't write one to a file.
-  `scripts/register-runner.sh` gets the token from the GitHub CLI, or prompts for it with
-  hidden input, so the owner runs that script **in their own terminal**. Give them the
+  `scripts/register-runner.sh` first verifies repository privacy through the authenticated
+  GitHub CLI, then gets the token from the CLI or prompts for it with hidden input, so the
+  owner runs that script **in their own terminal**. Give them the
   exact command and wait for them to report back.
 - **sudo:** run `sudo -n true` first. If it fails, sudo needs a password that your shell
   can't type: give the owner the exact command to run in their own terminal and wait.
@@ -41,7 +42,9 @@ runner up, check it, and keep it running, by following the guides in `docs/` in 
   runner's release format change over time: check https://docs.docker.com/engine/install/ubuntu/
   and the runner's releases page rather than guessing.
 - **Private repositories only.** Never register this runner for a public repository. A
-  pull request from a fork could run code on this machine. See `docs/07-security.md`.
+  pull request from a fork could run code on this machine. The script refuses any target
+  it cannot verify as private. Never bypass this check or add `--replace` without the
+  owner's explicit approval. See `docs/07-security.md`.
 
 ## Files
 
@@ -50,5 +53,6 @@ runner up, check it, and keep it running, by following the guides in `docs/` in 
 - `scripts/install-runner.sh <dir>`: downloads the runner, verifies its SHA-256 and
   unpacks it. No sudo, no registration.
 - `scripts/register-runner.sh <dir> <owner/repo> <label>`: registers the runner and
-  installs its systemd service. **The owner runs this one**; `--dry-run` shows the
-  commands without running them, and you may run that.
+  installs its systemd service. **The owner runs this one**; `--dry-run` verifies the
+  private repository and shows the commands without registration or service changes,
+  and you may run that.

@@ -8,7 +8,11 @@ runner's user, on this machine. Set it up with that in mind.
 1. **Private repositories only.** Never register this runner for a public repository.
    Anyone can open a pull request from a fork, and workflows triggered by it could run
    their code here. On a private repository, only people with access to the repository
-   can trigger runs.
+   can trigger runs. The registration script fails closed unless an authenticated GitHub
+   CLI verifies both private visibility and repository identity. It rechecks before
+   configuration and requires explicit `--replace` to replace a same-name runner.
+   This check is not continuous: remove the runner before changing a repository's
+   visibility, including changing it to internal.
 2. **Use a dedicated machine or VM.** Don't keep personal files, SSH keys, browser sessions,
    password managers or cloud credentials on it. Any job can read whatever the runner's
    user can read.
@@ -26,8 +30,8 @@ runner's user, on this machine. Set it up with that in mind.
 
 - **Registration and removal tokens** are short-lived (about an hour) and can only add or
   remove a runner. Still, never paste them into a chat, commit them, or save them in a
-  file. `scripts/register-runner.sh` gets the token from the GitHub CLI or a hidden
-  prompt, and passes it straight to `config.sh`. While `config.sh` runs, the token is
+  file. After verifying repository privacy, `scripts/register-runner.sh` gets the
+  token from the GitHub CLI or a hidden prompt, and passes it straight to `config.sh`. While `config.sh` runs, the token is
   visible to other users of the machine in the process list, which is one more reason the
   machine should have no other users.
 - **The runner's own credentials** live in its directory (`.runner`, `.credentials`,
